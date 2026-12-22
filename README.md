@@ -11,6 +11,6 @@ Needs Python 3. `turtle` is included with the standard Windows installer.
 ## Roadmap
 
 - [x] Draw one random tree
-- [ ] Make it look more natural
+- [x] Make it look more natural
 - [ ] Add the four seasons
 - [ ] Grow a forest and save it as a PNG
