@@ -1,15 +1,24 @@
 import random
 import turtle
 
+# sky colour and leaf colours for each season (an empty list means bare branches)
+SEASONS = {
+    "spring": ("#dff1fb", ["#f7a8c4", "#ffc9dc", "#86b83f"]),
+    "summer": ("#cdeaf7", ["#3a7d2c", "#5a9e32", "#86b83f"]),
+    "autumn": ("#fbeedc", ["#d9641e", "#b8361f", "#e8a21a"]),
+    "winter": ("#dfe6ee", []),
+}
 
-def branch(t, length, depth):
+
+def branch(t, length, depth, leaves):
     """Draw one branch, then grow two smaller branches from its tip."""
     if depth == 0:
-        leaf(t)
+        if leaves:
+            leaf(t, leaves)
         return
 
-    # brown for thick branches, green for the thin twigs
-    t.pencolor("#6b4226" if depth > 3 else "#4f7a28")
+    # darker brown for thick branches, lighter for thin twigs
+    t.pencolor("#6b4226" if depth > 3 else "#7a5a3a")
     t.pensize(depth)          # thinner towards the tips
     t.forward(length)
 
@@ -17,9 +26,9 @@ def branch(t, length, depth):
     right = random.randint(15, 35)
 
     t.left(left)
-    branch(t, length * random.uniform(0.65, 0.85), depth - 1)
+    branch(t, length * random.uniform(0.65, 0.85), depth - 1, leaves)
     t.right(left + right)
-    branch(t, length * random.uniform(0.65, 0.85), depth - 1)
+    branch(t, length * random.uniform(0.65, 0.85), depth - 1, leaves)
     t.left(right)             # face the original direction again
 
     t.penup()
@@ -27,15 +36,21 @@ def branch(t, length, depth):
     t.pendown()
 
 
-def leaf(t):
-    """Put a small dot of green at the end of a twig."""
-    t.dot(random.randint(5, 9), random.choice(["#3a7d2c", "#5a9e32", "#86b83f"]))
+def leaf(t, colours):
+    """Put a small coloured dot at the end of a twig."""
+    t.dot(random.randint(5, 9), random.choice(colours))
 
 
 def main():
+    season = input("Season (spring, summer, autumn, winter): ").strip().lower()
+    if season not in SEASONS:
+        print("Unknown season, so showing summer.")
+        season = "summer"
+    sky, leaves = SEASONS[season]
+
     screen = turtle.Screen()
     screen.title("Generative forest")
-    screen.bgcolor("#dff1fb")  # pale sky
+    screen.bgcolor(sky)
     screen.tracer(20)         # redraw every 20 steps so it grows quickly
 
     t = turtle.Turtle()
@@ -45,7 +60,7 @@ def main():
     t.goto(0, -250)
     t.pendown()
 
-    branch(t, 110, 9)
+    branch(t, 110, 9, leaves)
 
     screen.update()
     turtle.done()
