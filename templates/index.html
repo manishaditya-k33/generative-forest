@@ -9,7 +9,7 @@
     main { max-width: 1000px; margin: auto; padding: 24px 16px; }
     h1 { font-size: 2.4rem; margin: 0 0 4px; }
     img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 12px 40px #0008; }
-    form { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0; }
+    form { align-items: center; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0; }
     select, button, .save { font: inherit; padding: 10px 18px; border-radius: 8px; border: 0; }
     button { background: #e8a21a; color: #1f2a24; cursor: pointer; }
     .save { background: #5a9e32; color: #fff; text-decoration: none; }
@@ -20,8 +20,8 @@
     <h1>Generative Forest</h1>
     <p>Every forest grows only once. Save the ones you like.</p>
 
-    <img src="{{ url_for('forest_png', season=season, seed=seed) }}"
-         width="1200" height="700" alt="A {{ season }} forest at sunset">
+    <img src="{{ url_for('forest_png', season=season, seed=seed, night=1 if night else None) }}"
+         width="1200" height="700" alt="A {{ season }} forest at {{ 'night' if night else 'sunset' }}">
 
     <form action="/">
       <select name="season" aria-label="Season">
@@ -29,8 +29,9 @@
           <option value="{{ name }}" {% if name == season %}selected{% endif %}>{{ name|title }}</option>
         {% endfor %}
       </select>
+      <label><input type="checkbox" name="night" value="1" {% if night %}checked{% endif %}> Night</label>
       <button>Grow a new forest</button>
-      <a class="save" href="{{ url_for('forest_png', season=season, seed=seed, download=1) }}">Download PNG</a>
+      <a class="save" href="{{ url_for('forest_png', season=season, seed=seed, night=1 if night else None, download=1) }}">Download PNG</a>
     </form>
   </main>
 </body>
