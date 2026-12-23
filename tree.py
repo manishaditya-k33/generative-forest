@@ -1,5 +1,5 @@
 import random
-import turtle
+
 
 # sky colour and leaf colours for each season (an empty list means bare branches)
 SEASONS = {
@@ -42,6 +42,7 @@ def leaf(t, colours):
 
 
 def main():
+    import turtle
     season = input("Season (spring, summer, autumn, winter): ").strip().lower()
     if season not in SEASONS:
         print("Unknown season, so showing summer.")
