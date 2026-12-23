@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generative Forest</title>
+  <style>
+    body { margin: 0; background: #1f2a24; color: #f2efe4; font-family: Georgia, serif; text-align: center; }
+    main { max-width: 1000px; margin: auto; padding: 24px 16px; }
+    h1 { font-size: 2.4rem; margin: 0 0 4px; }
+    img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 12px 40px #0008; }
+    form { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0; }
+    select, button, .save { font: inherit; padding: 10px 18px; border-radius: 8px; border: 0; }
+    button { background: #e8a21a; color: #1f2a24; cursor: pointer; }
+    .save { background: #5a9e32; color: #fff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Generative Forest</h1>
+    <p>Every forest grows only once. Save the ones you like.</p>
+
+    <img src="{{ url_for('forest_png', season=season, seed=seed) }}"
+         width="1200" height="700" alt="A {{ season }} forest at sunset">
+
+    <form action="/">
+      <select name="season" aria-label="Season">
+        {% for name in seasons %}
+          <option value="{{ name }}" {% if name == season %}selected{% endif %}>{{ name|title }}</option>
+        {% endfor %}
+      </select>
+      <button>Grow a new forest</button>
+      <a class="save" href="{{ url_for('forest_png', season=season, seed=seed, download=1) }}">Download PNG</a>
+    </form>
+  </main>
+</body>
+</html>
